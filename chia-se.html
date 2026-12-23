@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Ảnh lịch tháng</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;width:1080px;background:#8e1b14;color:#fff1d9;font:600 19px/1.25 "Be Vietnam Pro",sans-serif;padding:44px 36px}
+#g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 14px;text-align:center}
+h1{grid-column:span 4;text-align:left;margin:0;align-self:center;font-size:76px;line-height:1.08;font-weight:800}h1 b{display:block;color:#f6c04d}
+.t{display:flex;justify-content:center;align-items:baseline;gap:8px;font-size:18px;font-weight:400}.t b{font-size:38px;line-height:1.1;color:#f6c04d;font-weight:800}
+img{width:164px;height:164px;object-fit:cover;border-radius:50%;border:3px solid #f6c04d;display:block;margin:4px auto 8px}</style></head><body><div id="g"></div>
+<script>// mở chia-se.html#2027-01 rồi chụp ảnh trang, rộng 1080px
+const N={'sq-vang':'Seiko SQ mặt vàng',lama:'Seiko số La Mã','dolce-den':'Seiko Dolce mặt đen','seiko-den-vang':'Seiko vỏ vàng mặt đen',lordmarvel:'Seiko Lord Marvel','kq-kem':'King Quartz mặt kem','kq-trang':'King Quartz mặt trắng','gq-9943':'Grand Quartz dây cam','gq-bac':'Grand Quartz dây đen','dolce-bac':'Seiko Dolce mặt bạc',edifice:'Casio Edifice',citizen:'Citizen Chronograph','prospex-den':'Prospex viền đen','prospex-xanh':'Prospex viền thép',carrera:'TAG Heuer Carrera',seiko5:'Seiko 5 Sports',connected:'TAG Heuer Connected'};
+const m=location.hash.slice(1),[y,mo]=m.split('-').map(Number);
+fetch('schedule.json').then(r=>r.json()).then(s=>{document.getElementById('g').innerHTML=`<h1>Mỗi ngày một chiếc đồng hồ<b>Tháng ${mo}/${y}</b></h1>`+s.days.filter(x=>x.d.startsWith(m)).map(x=>{const d=+x.d.slice(8);return`<div><div class="t"><b>${d}</b>${['CN','T2','T3','T4','T5','T6','T7'][new Date(y,mo-1,d).getDay()]}</div><img src="img/${x.w}.jpg">${N[x.w]||s.watches[x.w].ten}</div>`}).join('')})</script></body></html>

@@ -1,5 +1,5 @@
 # python3 lich.py [YYYY-MM-DD]: xếp lại schedule.json từ ngày đó (mặc định: ngày mai, giờ Việt Nam)
-# đến hết năm sau nữa, giữ nguyên các ngày trước đó. Đồng hồ khai báo trong dong-ho.json. Mệnh: nam Tân Mùi 1991, Lộ Bàng Thổ, cung Ly (Hỏa)
+# đến hết năm sau nữa, giữ nguyên các ngày trước đó. Đồng hồ khai báo trong dong-ho.json.
 import json,sys
 from math import floor, sin, pi
 from datetime import date, datetime, timedelta, timezone
@@ -78,7 +78,7 @@ if __name__=='__main__':
         else:why=WHY.get((D,a),'màu đỏ cam thuộc Hỏa, sinh cho mệnh Thổ')
         hd=(z-(lm-1)%6*2)%12 in(0,1,4,5,7,10)
         out.append(dict(d=d.isoformat(),w=w,cc=C[n%10]+' '+Z[z],na=na,al=f'{ld}/{lm}'+(' nhuận' if lp else ''),hd=hd,
-          t=f'{Z[z]} {good or bad} Mùi' if good or bad else '',q=1 if good else -1 if bad else 0,why=f'{DAY[D]}; {why}.'))
+          t='Ngày hợp tuổi' if good else 'Ngày kỵ tuổi' if bad else '',q=1 if good else -1 if bad else 0,why=f'{DAY[D]}; {why}.'))
         d+=timedelta(1);i+=1
     json.dump(dict(watches=ALL,days=out),open('schedule.json','w'),ensure_ascii=False,separators=(',',':'))
     print(Counter(x['w'] for x in out));print('trung bình:',sum('trung bình' in x['why'] for x in out))
