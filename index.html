@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Lịch đồng hồ phong thủy</title>
-<meta name="claude:search" content="Lịch chọn đồng hồ đeo mỗi ngày theo phong thủy cho nam Tân Mùi 1991, mệnh Thổ. Bấm vào một ngày trong tháng để xem ảnh chiếc đồng hồ, can chi, ngày âm và lý do. Nền đỏ son, kiểu lịch bloc, kèm bộ sưu tập 17 chiếc. Còn gọi là lịch đeo đồng hồ, lịch vạn niên, watch rotation calendar.">
+<meta name="claude:search" content="Lịch chọn đồng hồ đeo mỗi ngày theo phong thủy cho nam Tân Mùi 1991, mệnh Thổ. Bấm vào một ngày trong tháng để xem ảnh chiếc đồng hồ, can chi, ngày âm và lý do. Nền đỏ son, kiểu lịch bloc, kèm bộ sưu tập đồng hồ. Còn gọi là lịch đeo đồng hồ, lịch vạn niên, watch rotation calendar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +34,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <header class="band"><div class="in"><h1>Lịch đồng hồ phong thủy, nam Tân Mùi 1991, mệnh Thổ</h1>
 <div id="hero"><img id="pic" alt=""><div><div id="num"></div><div id="wd">Đang tải lịch…</div><div id="name"></div><p id="why"></p><p id="tip"></p></div></div></div></header>
 <section class="band" id="cal"><div class="in"><nav><h2 id="mt"></h2><button id="prev" aria-label="Tháng trước">Trước</button><button id="next" aria-label="Tháng sau">Sau</button></nav><div class="g" id="grid"></div></div></section>
-<section class="band"><div class="in"><h2>17 chiếc và hành của từng chiếc</h2><ul id="set"></ul></div></section>
+<section class="band"><div class="in"><h2>Bộ sưu tập và hành của từng chiếc</h2><ul id="set"></ul></div></section>
 <section class="band" id="rule"><div class="in"><h2>Cách xếp lịch</h2><ul>
 <li>Tân Mùi 1991 là Lộ Bàng Thổ, nam cung Ly (Hỏa). Màu vàng, nâu, đỏ, cam hợp nhất. Màu kim loại trung tính. Màu đen, xanh đậm chỉ dùng chọn ngày.</li>
 <li>Ngày Hỏa, Kim: ưu tiên vỏ vàng. Ngày Thổ: vỏ vàng hoặc thép. Ngày Thủy: thép, thỉnh thoảng mặt đen để cầu tài. Ngày Mộc: dây cam hoặc thép để hóa giải.</li>
@@ -56,6 +56,6 @@ $('grid').innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map(t=>`<span>${t}</spa
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=D.find(x=>x.d===b.dataset.d);hero();$('grid').querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));
 $('hero').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('prev').onclick=()=>{mi--;grid()};$('next').onclick=()=>{mi++;grid()};
-$('set').innerHTML=Object.entries(W).map(([k,w])=>`<li><img loading="lazy" src="img/${k}.jpg" alt=""><div><b>${w.ten}</b><span>${w.hanh}${w.phu===w.hanh?'':', phụ '+w.phu}. ${w.mota[0].toUpperCase()+w.mota.slice(1)}</span></div></li>`).join('');
+$('set').innerHTML=Object.entries(W).filter(([,w])=>!w.nghi).map(([k,w])=>`<li><img loading="lazy" src="img/${k}.jpg" alt=""><div><b>${w.ten}</b><span>${w.hanh}${w.phu===w.hanh?'':', phụ '+w.phu}. ${w.mota[0].toUpperCase()+w.mota.slice(1)}</span></div></li>`).join('');
 hero();grid()}).catch(()=>{$('wd').textContent='Không tải được lịch. Hãy mở lại trang.'})
 }</script></body></html>

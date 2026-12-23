@@ -1,0 +1,104 @@
+{
+ "sq-vang": {
+  "ten": "Seiko Quartz SQ mặt vàng",
+  "hanh": "Thổ",
+  "phu": "Thổ",
+  "mota": "vỏ vàng, mặt vàng, dây nâu đậm"
+ },
+ "lama": {
+  "ten": "Seiko số La Mã",
+  "hanh": "Thổ",
+  "phu": "Kim",
+  "mota": "vỏ vàng, mặt trắng ngà, dây nâu"
+ },
+ "dolce-den": {
+  "ten": "Seiko Dolce vuông vàng, mặt đen",
+  "hanh": "Thổ",
+  "phu": "Thủy",
+  "mota": "vỏ vàng, mặt đen"
+ },
+ "seiko-den-vang": {
+  "ten": "Seiko vỏ vàng, mặt đen vân dệt",
+  "hanh": "Thổ",
+  "phu": "Thủy",
+  "mota": "vỏ vàng, mặt đen"
+ },
+ "lordmarvel": {
+  "ten": "Seiko Lord Marvel",
+  "hanh": "Kim",
+  "phu": "Thổ",
+  "mota": "mặt bạc, vỏ và cọc số vàng"
+ },
+ "kq-kem": {
+  "ten": "Seiko King Quartz mặt kem",
+  "hanh": "Kim",
+  "phu": "Thổ",
+  "mota": "vỏ thép, mặt kem, kim vàng"
+ },
+ "kq-trang": {
+  "ten": "Seiko King Quartz mặt trắng",
+  "hanh": "Kim",
+  "phu": "Thổ",
+  "mota": "vỏ thép, mặt trắng, kim vàng"
+ },
+ "gq-9943": {
+  "ten": "Seiko Grand Quartz dây da cam",
+  "hanh": "Kim",
+  "phu": "Hỏa",
+  "mota": "vỏ thép, mặt bạc, dây cam"
+ },
+ "gq-bac": {
+  "ten": "Seiko Grand Quartz dây đen",
+  "hanh": "Kim",
+  "phu": "Thủy",
+  "mota": "vỏ thép, mặt bạc, dây đen"
+ },
+ "dolce-bac": {
+  "ten": "Seiko Dolce mặt bạc",
+  "hanh": "Kim",
+  "phu": "Thủy",
+  "mota": "vỏ thép, mặt bạc, dây đen"
+ },
+ "edifice": {
+  "ten": "Casio Edifice Chronograph",
+  "hanh": "Kim",
+  "phu": "Thủy",
+  "mota": "vỏ thép, mặt bạc, dây đen"
+ },
+ "citizen": {
+  "ten": "Citizen Chronograph",
+  "hanh": "Kim",
+  "phu": "Thủy",
+  "mota": "vỏ và dây thép, mặt trắng đen"
+ },
+ "prospex-den": {
+  "ten": "Seiko Prospex Diver viền đen",
+  "hanh": "Thủy",
+  "phu": "Kim",
+  "mota": "mặt tối, viền đen, dây thép"
+ },
+ "prospex-xanh": {
+  "ten": "Seiko Prospex Diver viền thép",
+  "hanh": "Thủy",
+  "phu": "Kim",
+  "mota": "mặt xanh đậm, viền và dây thép"
+ },
+ "carrera": {
+  "ten": "TAG Heuer Carrera",
+  "hanh": "Thủy",
+  "phu": "Kim",
+  "mota": "mặt đen, vỏ và dây thép"
+ },
+ "seiko5": {
+  "ten": "Seiko 5 Sports",
+  "hanh": "Thủy",
+  "phu": "Mộc",
+  "mota": "mặt đen, dây xanh rêu"
+ },
+ "connected": {
+  "ten": "TAG Heuer Connected",
+  "hanh": "Thủy",
+  "phu": "Hỏa",
+  "mota": "đen, đổi được mặt số sang đỏ hoặc cam"
+ }
+}

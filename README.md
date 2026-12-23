@@ -1,9 +1,17 @@
 # lich-eo-ong-ho-phong-thuy
 
-Lịch chọn đồng hồ đeo mỗi ngày theo phong thủy, từ 24/12/2026 đến 31/12/2028.
+Lịch chọn đồng hồ đeo mỗi ngày theo phong thủy, đổi theo can chi từng tháng.
 
 - `index.html`: trang xem lịch, đọc `schedule.json` và ảnh trong `img/`
-- `lich.py`: quy tắc xếp lịch và thông tin 17 chiếc đồng hồ. Chạy `python3 lich.py` để tạo lại `schedule.json` (không cần cài thêm gì)
-- `img/`: ảnh từng chiếc đồng hồ
+- `dong-ho.json`: danh sách đồng hồ (tên, hành chính, hành phụ, mô tả)
+- `lich.py`: quy tắc xếp lịch, tạo ra `schedule.json`
+- `img/`: ảnh từng chiếc, tên file là mã đồng hồ
+
+## Thêm hoặc bớt đồng hồ
+
+1. Cắt ảnh vuông 800x800, 12 giờ hướng lên, lưu vào `img/<mã>.jpg`.
+2. Thêm mục `<mã>` vào `dong-ho.json`. Để bớt một chiếc, thêm `"nghi": true` vào mục đó, đừng xóa. Hành theo màu: vàng, nâu là Thổ; đỏ, cam là Hỏa; thép, trắng, bạc là Kim; đen, xanh dương là Thủy; xanh lá là Mộc.
+3. Chạy `python3 lich.py`: xếp lại từ ngày mai, giữ nguyên các ngày đã qua. Lệnh này cũng nối lịch đến hết năm sau nữa.
+4. Commit, push và cập nhật trang lịch.
 
 Xem trên máy: chạy `python3 -m http.server` rồi mở http://localhost:8000

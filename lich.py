@@ -1,31 +1,14 @@
-# Sinh schedule.json: python3 lich.py. Mệnh: nam Tân Mùi 1991, Lộ Bàng Thổ, cung Ly (Hỏa)
-import json
+# python3 lich.py [YYYY-MM-DD]: xếp lại schedule.json từ ngày đó (mặc định: ngày mai, giờ Việt Nam)
+# đến hết năm sau nữa, giữ nguyên các ngày trước đó. Đồng hồ khai báo trong dong-ho.json. Mệnh: nam Tân Mùi 1991, Lộ Bàng Thổ, cung Ly (Hỏa)
+import json,sys
 from math import floor, sin, pi
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from collections import Counter
 C='Giáp Ất Bính Đinh Mậu Kỷ Canh Tân Nhâm Quý'.split()
 Z='Tý Sửu Dần Mão Thìn Tỵ Ngọ Mùi Thân Dậu Tuất Hợi'.split()
 NA='Hải Trung Kim,Lư Trung Hỏa,Đại Lâm Mộc,Lộ Bàng Thổ,Kiếm Phong Kim,Sơn Đầu Hỏa,Giản Hạ Thủy,Thành Đầu Thổ,Bạch Lạp Kim,Dương Liễu Mộc,Tuyền Trung Thủy,Ốc Thượng Thổ,Tích Lịch Hỏa,Tùng Bách Mộc,Trường Lưu Thủy,Sa Trung Kim,Sơn Hạ Hỏa,Bình Địa Mộc,Bích Thượng Thổ,Kim Bạch Kim,Phú Đăng Hỏa,Thiên Hà Thủy,Đại Trạch Thổ,Thoa Xuyến Kim,Tang Đố Mộc,Đại Khê Thủy,Sa Trung Thổ,Thiên Thượng Hỏa,Thạch Lựu Mộc,Đại Hải Thủy'.split(',')
-# id: tên, hành chính, hành phụ, đặc điểm
-W={
-'sq-vang':('Seiko Quartz SQ mặt vàng','Thổ','Thổ','vỏ vàng, mặt vàng, dây nâu đậm'),
-'lama':('Seiko số La Mã','Thổ','Kim','vỏ vàng, mặt trắng ngà, dây nâu'),
-'dolce-den':('Seiko Dolce vuông vàng, mặt đen','Thổ','Thủy','vỏ vàng, mặt đen'),
-'seiko-den-vang':('Seiko vỏ vàng, mặt đen vân dệt','Thổ','Thủy','vỏ vàng, mặt đen'),
-'lordmarvel':('Seiko Lord Marvel','Kim','Thổ','mặt bạc, vỏ và cọc số vàng'),
-'kq-kem':('Seiko King Quartz mặt kem','Kim','Thổ','vỏ thép, mặt kem, kim vàng'),
-'kq-trang':('Seiko King Quartz mặt trắng','Kim','Thổ','vỏ thép, mặt trắng, kim vàng'),
-'gq-9943':('Seiko Grand Quartz dây da cam','Kim','Hỏa','vỏ thép, mặt bạc, dây cam'),
-'gq-bac':('Seiko Grand Quartz dây đen','Kim','Thủy','vỏ thép, mặt bạc, dây đen'),
-'dolce-bac':('Seiko Dolce mặt bạc','Kim','Thủy','vỏ thép, mặt bạc, dây đen'),
-'edifice':('Casio Edifice Chronograph','Kim','Thủy','vỏ thép, mặt bạc, dây đen'),
-'citizen':('Citizen Chronograph','Kim','Thủy','vỏ và dây thép, mặt trắng đen'),
-'prospex-den':('Seiko Prospex Diver viền đen','Thủy','Kim','mặt tối, viền đen, dây thép'),
-'prospex-xanh':('Seiko Prospex Diver viền thép','Thủy','Kim','mặt xanh đậm, viền và dây thép'),
-'carrera':('TAG Heuer Carrera','Thủy','Kim','mặt đen, vỏ và dây thép'),
-'seiko5':('Seiko 5 Sports','Thủy','Mộc','mặt đen, dây xanh rêu'),
-'connected':('TAG Heuer Connected','Thủy','Hỏa','đen, đổi được mặt số sang đỏ hoặc cam'),
-}
+ALL=json.load(open('dong-ho.json'))
+W={k:(v['ten'],v['hanh'],v['phu'],v['mota']) for k,v in ALL.items() if not v.get('nghi')}
 FIT={'Hỏa':dict(Thổ=3,Hỏa=2,Kim=1,Mộc=0,Thủy=-2),'Thổ':dict(Thổ=3,Kim=2.5,Hỏa=2,Thủy=.5,Mộc=-1),
 'Kim':dict(Thổ=3,Hỏa=1.5,Kim=1.5,Thủy=0,Mộc=-1),'Thủy':dict(Kim=3,Thủy=2,Thổ=2,Hỏa=0,Mộc=0),
 'Mộc':dict(Hỏa=3.5,Kim=2.5,Thổ=1,Thủy=-1.5,Mộc=-2)}
@@ -74,8 +57,12 @@ def lunar(d):
 if __name__=='__main__':
     assert lunar(date(2026,2,17))[:3]==(1,1,2026) and lunar(date(2027,2,6))[:3]==(1,1,2027) and lunar(date(2028,1,26))[:3]==(1,1,2028) and lunar(date(2025,1,29))[:3]==(1,1,2025),(lunar(date(2027,2,6)),lunar(date(2028,1,26)))
     assert lunar(date(2025,7,25))==(1,6,2025,True)
-    last={w:-20 for w in W};out=[];d=date(2026,12,24);i=0
-    while d<=date(2028,12,31):
+    d=date.fromisoformat(sys.argv[1]) if len(sys.argv)>1 else datetime.now(timezone(timedelta(hours=7))).date()+timedelta(1)
+    out=[x for x in json.load(open('schedule.json'))['days'] if x['d']<d.isoformat()]
+    if out:assert date.fromisoformat(out[-1]['d'])+timedelta(1)==d,'ngày bắt đầu bị hở so với lịch cũ'
+    i=len(out);last={w:i-20 for w in W};last.update({x['w']:j for j,x in enumerate(out)})
+    end=date(d.year+2,12,31)
+    while d<=end:
         n=(d.toordinal()-date(2000,1,1).toordinal()+54)%60;z=n%12;na=NA[n//2];D=na.split()[-1];ld,lm,ly,lp=lunar(d)
         bad={1:'xung',0:'hại',10:'hình, phá'}.get(z);good={6:'lục hợp',3:'tam hợp',11:'tam hợp'}.get(z)
         def sc(w):
@@ -87,12 +74,12 @@ if __name__=='__main__':
         w=max(W,key=sc);last[w]=i;_,a,b,_=W[w]
         if D=='Mộc' and b=='Hỏa':why='sắc cam đỏ hóa giải: Mộc sinh Hỏa, Hỏa lại sinh Thổ'
         elif a=='Thủy' and D!='Thủy':why='màu tối không phải màu bản mệnh, '+('nhưng chi ngày hợp tuổi nên đeo được' if good else 'chỉ ở mức trung bình, đeo để luân phiên')
-        else:why=WHY[D,a]
+        elif a=='Mộc':why='màu xanh lá khắc mệnh Thổ, đeo để luân phiên'
+        else:why=WHY.get((D,a),'màu đỏ cam thuộc Hỏa, sinh cho mệnh Thổ')
         hd=(z-(lm-1)%6*2)%12 in(0,1,4,5,7,10)
         out.append(dict(d=d.isoformat(),w=w,cc=C[n%10]+' '+Z[z],na=na,al=f'{ld}/{lm}'+(' nhuận' if lp else ''),hd=hd,
           t=f'{Z[z]} {good or bad} Mùi' if good or bad else '',q=1 if good else -1 if bad else 0,why=f'{DAY[D]}; {why}.'))
         d+=timedelta(1);i+=1
-    json.dump(dict(watches={k:dict(ten=v[0],hanh=v[1],phu=v[2],mota=v[3]) for k,v in W.items()},days=out),open('schedule.json','w'),ensure_ascii=False,separators=(',',':'))
+    json.dump(dict(watches=ALL,days=out),open('schedule.json','w'),ensure_ascii=False,separators=(',',':'))
     print(Counter(x['w'] for x in out));print('trung bình:',sum('trung bình' in x['why'] for x in out))
-    for m in('2027-01','2027-02','2027-08','2028-02'):print(m,len({x['w'] for x in out if x['d'][:7]==m}))
-    for x in out[:39]:print(x['d'],x['al'],x['cc'],x['na'],'HĐ' if x['hd'] else '--',x['t'],'|',x['w'],'|',x['why'])
+    print('đã xếp đến',out[-1]['d'])
