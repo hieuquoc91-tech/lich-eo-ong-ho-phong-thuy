@@ -5,7 +5,7 @@ Lịch chọn đồng hồ đeo mỗi ngày theo phong thủy, đổi theo can c
 - `index.html`: trang xem lịch, đọc `schedule.json` và ảnh trong `img/`
 - `dong-ho.json`: danh sách đồng hồ (tên, hành chính, hành phụ, mô tả)
 - `lich.py`: quy tắc xếp lịch, tạo ra `schedule.json`
-- `img/`: ảnh từng chiếc, tên file là mã đồng hồ; `img/cat/` là ảnh đã tách nền
+- `img/`: ảnh từng chiếc, tên file là mã đồng hồ; `img/goc/` là ảnh gốc khung 4:5 (640x800)
 - `chia-se.html`: ảnh lịch tháng để đăng mạng xã hội, mở `chia-se.html#2027-01,Tên` rồi chụp trang rộng 1080px
 
 ## Thêm hoặc bớt đồng hồ

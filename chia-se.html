@@ -3,18 +3,18 @@
 <style>*{box-sizing:border-box}
 body{margin:0;width:1080px;background:radial-gradient(900px 700px at 84% 9%,#4a3322 0,#21170f 48%,#0f0a07 100%) #0f0a07;color:#efe3cf;font:400 14.5px/1.3 "Be Vietnam Pro",sans-serif;position:relative;overflow-x:hidden}
 #f{position:absolute;inset:22px;border:1px solid #c9a46a66;pointer-events:none}
-header{height:428px;padding:104px 0 0 64px;position:relative}
+header{height:520px;padding:132px 0 0 64px;position:relative}
 h1,h2{font-family:"Playfair Display",serif;font-weight:400;margin:0;background:linear-gradient(100deg,#f8e6bd,#c99b57 55%,#f1d9a4);-webkit-background-clip:text;color:transparent}
 h1{font-size:112px;line-height:1.2;white-space:nowrap}header p{font-size:23px;font-weight:300;margin:10px 0 0 4px}
-#h{position:absolute;right:66px;top:54px;width:336px;filter:drop-shadow(0 26px 30px #000c)}
-#g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:26px 8px;padding:0 44px 66px;text-align:center}
+#h{position:absolute;right:64px;top:64px;width:332px;border:1px solid #d9b67c;outline:1px solid #c9a46a55;outline-offset:9px;box-shadow:0 24px 50px #000a}
+#g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:30px 8px;padding:0 44px 66px;text-align:center}
 #m{text-align:left;align-self:center;padding-left:20px}h2{font-size:62px;line-height:1.2}#m p{margin:8px 0 0 3px;font-size:18px;font-weight:300;line-height:1.5}
 .t{display:flex;justify-content:center;align-items:baseline;gap:6px;color:#b9a689;font-size:14px}.t b{font:400 32px/1.15 "Playfair Display",serif;color:#ecce93;font-variant-numeric:lining-nums}
-#g img{width:126px;height:126px;display:block;margin:6px auto 10px;filter:drop-shadow(0 9px 9px #000b)}
-h2,h1{font-variant-numeric:lining-nums}</style></head><body><div id="f"></div><header><h1 id="n"></h1><p>Bộ sưu tập đồng hồ</p><img id="h" src="img/cat/lordmarvel.webp"></header><div id="g"></div>
-<script>// mở chia-se.html#2027-01,Tên người đeo rồi chụp ảnh trang, rộng 1080px. Ảnh tách nền ở img/cat/
+#g img{width:132px;height:165px;object-fit:cover;display:block;margin:8px auto 11px;border:1px solid #c9a46a;box-shadow:0 8px 18px #0009}
+h2,h1{font-variant-numeric:lining-nums}</style></head><body><div id="f"></div><header><h1 id="n"></h1><p>Bộ sưu tập đồng hồ</p><img id="h" src="img/goc/connected.jpg"></header><div id="g"></div>
+<script>// mở chia-se.html#2027-01,Tên người đeo rồi chụp ảnh trang, rộng 1080px. Ảnh gốc khung 4:5 ở img/goc/
 const N={'sq-vang':'Seiko SQ<br>mặt vàng',lama:'Seiko<br>số La Mã','dolce-den':'Seiko Dolce<br>mặt đen','seiko-den-vang':'Seiko vỏ vàng<br>mặt đen',lordmarvel:'Seiko<br>Lord Marvel','kq-kem':'King Quartz<br>mặt kem','kq-trang':'King Quartz<br>mặt trắng','gq-9943':'Grand Quartz<br>dây cam','gq-bac':'Grand Quartz<br>dây đen','dolce-bac':'Seiko Dolce<br>mặt bạc',edifice:'Casio<br>Edifice',citizen:'Citizen<br>Chronograph','prospex-den':'Seiko Prospex<br>viền đen','prospex-xanh':'Seiko Prospex<br>viền thép',carrera:'TAG Heuer<br>Carrera',seiko5:'Seiko 5<br>Sports',connected:'TAG Heuer<br>Connected'};
 const [m,ten='']=decodeURIComponent(location.hash.slice(1)).split(','),[y,mo]=m.split('-').map(Number),wd=d=>new Date(y,mo-1,d).getDay(),off=(wd(1)+6)%7;
 document.getElementById('n').textContent=ten;
 fetch('schedule.json').then(r=>r.json()).then(s=>{const T=`<div id="m" style="grid-column:span ${off>2?off:7}"><h2>Tháng ${mo}/${y}</h2><p>Mỗi ngày một chiếc, hợp phong thủy</p></div>`;
-document.getElementById('g').innerHTML=T+(off>2?'':'<i></i>'.repeat(off))+s.days.filter(x=>x.d.startsWith(m)).map(x=>{const d=+x.d.slice(8);return`<div><div class="t"><b>${d}</b>${['CN','T2','T3','T4','T5','T6','T7'][wd(d)]}</div><img src="img/cat/${x.w}.webp">${N[x.w]||s.watches[x.w].ten}</div>`}).join('')})</script></body></html>
+document.getElementById('g').innerHTML=T+(off>2?'':'<i></i>'.repeat(off))+s.days.filter(x=>x.d.startsWith(m)).map(x=>{const d=+x.d.slice(8);return`<div><div class="t"><b>${d}</b>${['CN','T2','T3','T4','T5','T6','T7'][wd(d)]}</div><img src="img/goc/${x.w}.jpg">${N[x.w]||s.watches[x.w].ten}</div>`}).join('')})</script></body></html>
