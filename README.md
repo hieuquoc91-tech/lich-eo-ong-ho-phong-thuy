@@ -12,6 +12,7 @@ Lịch chọn đồng hồ đeo mỗi ngày theo phong thủy, đổi theo can c
 
 1. Cắt ảnh vuông 800x800, 12 giờ hướng lên, lưu vào `img/<mã>.jpg`.
 2. Thêm mục `<mã>` vào `dong-ho.json`. Để bớt một chiếc, thêm `"nghi": true` vào mục đó, đừng xóa. Hành theo màu: vàng, nâu là Thổ; đỏ, cam là Hỏa; thép, trắng, bạc là Kim; đen, xanh dương là Thủy; xanh lá là Mộc.
+   `schedule.json`: `w` là ưu tiên 1, `w2` là ưu tiên 2.
 3. Chạy `python3 lich.py`: xếp lại từ ngày mai, giữ nguyên các ngày đã qua. Lệnh này cũng nối lịch đến hết năm sau nữa.
 4. Commit, push và cập nhật trang lịch.
 

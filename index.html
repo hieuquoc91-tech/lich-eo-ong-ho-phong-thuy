@@ -10,10 +10,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam P
 .band{padding:clamp(20px,4vw,48px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
 h1{font-size:18px;font-weight:600;margin:0 0 18px}h2{font-size:32px;line-height:1.1;margin:0 0 16px;font-weight:800}
 #hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center}
-#hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--gold);display:block}
+#hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;border:6px solid var(--gold);display:block}
 #num{font-size:clamp(84px,17vw,190px);font-weight:800;line-height:.95;color:var(--gold)}
 #wd{font-weight:600}#name{font-size:clamp(22px,3.6vw,38px);line-height:1.15;font-weight:800;margin:14px 0 8px}
 p{margin:0 0 8px;max-width:65ch}
+#alt{display:flex;gap:14px;align-items:center;text-align:start;margin-top:14px;cursor:default}#alt[hidden]{display:none}#hero #alt img{width:76px;border-width:2px;flex:none;margin:0}#alt b{display:block}
 #cal{background:var(--deep)}nav{display:flex;align-items:center;gap:10px;margin-bottom:16px}nav h2{margin:0;flex:1;font-size:clamp(22px,5vw,32px)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 nav button{height:44px;padding:0 14px;border:1.5px solid var(--gold);border-radius:22px;font-weight:600}nav button:disabled{opacity:.35}
@@ -21,18 +22,18 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,12px);text-align:center;align-items:start}
 .g>span{font-size:14px;font-weight:600}
 .g button{padding:4px 2px;border-radius:12px;font-weight:800;font-size:clamp(15px,2.4vw,20px);line-height:1.3}
-.g img{width:100%;max-width:104px;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;margin:2px auto 0}
+.g img{width:100%;max-width:104px;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block;margin:2px auto 0}
 .g button[aria-pressed=true]{background:var(--gold);color:#4d0a06}.g .now{box-shadow:inset 0 0 0 2px var(--ink)}
 .g small{display:block;font-size:13px;font-weight:400;line-height:1.25;margin-top:4px}
 @media(max-width:800px){.g small{display:none}}
 #set{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px 28px;margin:0;padding:0;list-style:none}
-#set li{display:flex;gap:14px;align-items:center}#set img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
+#set li{display:flex;gap:14px;align-items:center}#set img{width:84px;height:84px;border-radius:4px;object-fit:cover;flex:none}
 #set b{display:block;line-height:1.3}#set span{font-size:14px;line-height:1.4;display:block}
 #rule{background:var(--gold);color:#3f0a05}#rule li{margin-bottom:8px;max-width:75ch}#rule ul{padding-left:20px;margin:0 0 14px}
 @media(max-width:520px){#hero{grid-template-columns:minmax(0,1fr)}#hero img{width:78%;margin:auto}#hero>div{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}#hero>div>:not(#num):not(#wd){grid-column:1/-1}}
 </style></head><body>
 <header class="band"><div class="in"><h1>Lịch đồng hồ phong thủy</h1>
-<div id="hero"><img id="pic" alt=""><div><div id="num"></div><div id="wd">Đang tải lịch…</div><div id="name"></div><p id="why"></p><p id="tip"></p></div></div></div></header>
+<div id="hero"><img id="pic" alt=""><div><div id="num"></div><div id="wd">Đang tải lịch…</div><div id="name"></div><p id="why"></p><p id="tip"></p><div id="alt"><img id="pic2" alt=""><span><b>Ưu tiên 2: <span id="n2"></span></b><span id="y2"></span></span></div></div></div></div></header>
 <section class="band" id="cal"><div class="in"><nav><h2 id="mt"></h2><button id="prev" aria-label="Tháng trước">Trước</button><button id="next" aria-label="Tháng sau">Sau</button></nav><div class="g" id="grid"></div></div></section>
 <section class="band"><div class="in"><h2>Bộ sưu tập và hành của từng chiếc</h2><ul id="set"></ul></div></section>
 <section class="band" id="rule"><div class="in"><h2>Cách xếp lịch</h2><ul>
@@ -49,6 +50,7 @@ fetch('schedule.json').then(r=>r.json()).then(({watches:W,days:D})=>{
 const M=[...new Set(D.map(x=>x.d.slice(0,7)))];let sel=D.find(x=>x.d>=today)||D[D.length-1],mi=M.indexOf(sel.d.slice(0,7));
 const hero=()=>{const w=W[sel.w],d=pd(sel.d);$('pic').src=`img/${sel.w}.jpg`;$('pic').alt=w.ten;$('num').textContent=d.getDate();
 $('wd').textContent=`${sel.d===today?'Hôm nay, ':''}${T[d.getDay()]}, tháng ${d.getMonth()+1}/${d.getFullYear()}. Âm lịch ${sel.al}`;$('name').textContent=w.ten;$('why').textContent=sel.why;
+const v=W[sel.w2];$('alt').hidden=!v;if(v){$('pic2').src=`img/${sel.w2}.jpg`;$('n2').textContent=v.ten;$('y2').textContent=sel.why2[0].toUpperCase()+sel.why2.slice(1)}
 $('tip').textContent=`Ngày ${sel.cc}, ${sel.na}, ${sel.hd?'hoàng đạo':'hắc đạo'}${sel.t?'. '+sel.t:''}.`};
 const grid=()=>{const m=M[mi],L=D.filter(x=>x.d.startsWith(m)),off=(pd(L[0].d).getDay()+6)%7;$('mt').textContent=`Tháng ${+m.slice(5)}/${m.slice(0,4)}`;
 $('prev').disabled=!mi;$('next').disabled=mi===M.length-1;
